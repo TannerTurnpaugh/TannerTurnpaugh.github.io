@@ -368,6 +368,61 @@ details.paper-abstract .body {
 .site-footer a { color: var(--faint); }
 .site-footer a:hover { color: var(--accent); }
 
+/* --- Print / PDF (used for the downloadable CV) --- */
+.print-only { display: none; }
+
+@media print {
+  @page { size: letter; margin: 0.7in 0.75in; }
+
+  html, body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.42;
+  }
+  body::before { display: none; }          /* drop the gradient strip */
+  .site-header, .site-footer, .screen-only { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+
+  .print-only { display: block; }
+  .print-contact {
+    text-align: center;
+    margin: 0 0 1.4em;
+    font-size: 9.5pt;
+    color: #333;
+  }
+  .print-name {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.15em;
+  }
+
+  main h1 { display: none; }               /* name in the contact block replaces it */
+
+  h2 {
+    font-size: 9.5pt;
+    color: #000;
+    letter-spacing: 0.09em;
+    margin: 1.5em 0 0.55em;
+    padding-bottom: 0.2em;
+    border-bottom: 0.5pt solid #999;
+    display: block;                        /* drop the flex + accent tick */
+  }
+  h2::before { display: none; }
+  h1::after { display: none; }
+
+  a { color: #000; text-decoration: none; }
+
+  /* Keep entries from splitting across pages */
+  .cv-entry, .pill-list li { break-inside: avoid; page-break-inside: avoid; }
+  h2 { break-after: avoid; page-break-after: avoid; }
+  .cv-entry ul { margin-top: 0.25em; }
+  .cv-entry li { margin-bottom: 0.12em; }
+  .cv-entry .when, .cv-entry .org { color: #333; }
+}
+
 @media (max-width: 480px) {
   body { font-size: 16px; }
   h1 { font-size: 1.55rem; }
