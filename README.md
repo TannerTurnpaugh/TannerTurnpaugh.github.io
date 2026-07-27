@@ -1,49 +1,50 @@
 # Tanner Turnpaugh — personal site
 
-A clean, static personal academic site (plain HTML/CSS, no build step). Hosted free on GitHub Pages.
+A static personal academic site (plain HTML/CSS, no build step), hosted free on GitHub Pages
+at **https://tannerturnpaugh.github.io**. Editorial "Classical" design: Cormorant Garamond
+headings over Lora body, a phthalo-green accent on warm sand, light/dark toggle.
 
 ## Files
 
-- `index.html` — home / about + news
-- `research.html` — working papers
-- `cv.html` — curriculum vitae
-- `assets/css/style.css` — all styling (colors live at the top under `:root`)
-- `.nojekyll` — tells GitHub Pages to serve the files as-is
+- `index.html` — home / about + selected research + recent Substacks
+- `research.html` — working papers and works in progress
+- `cv.html` — curriculum vitae (links to the PDF)
+- `art.html` — art-minor gallery
+- `assets/css/ds.css` — the design system (tokens, type, components; imports the Google Fonts)
+- `assets/css/theme.css` — palette overrides (sand + phthalo green) and dark mode. **Colors live here.**
+- `assets/js/theme-toggle.js` — the light/dark button
+- `assets/js/substack.js` — fills the "Recent Writing" list from `substack.json`
+- `assets/files/cv.pdf` — the downloadable CV
+- `assets/art/` — put artwork images here (see the README inside)
+- `substack.json` — latest Substack posts, refreshed daily by the workflow below
+- `.github/workflows/update-substack.yml` + `scripts/fetch-substack.mjs` — the daily sync
+- `.nojekyll` — serve files as-is
 
-## Before you publish — fill in the placeholders
+## Recent Writing (automatic)
 
-Search the `.html` files for these and replace them:
+`substack.json` is refreshed every day by a GitHub Action that reads your Substack RSS feed.
+The site reads that file; if it's empty it falls back to fetching the feed live.
 
-- `YOUR-GITHUB` in `index.html` → your GitHub username (or delete that `<li>`)
-- **Photo (optional):** put a square image at `assets/photo.jpg`, then in `index.html`
-  swap the `<div class="avatar-fallback">TT</div>` for the `<img>` line noted just above it.
-- **CV PDF (optional):** put your CV at `assets/files/cv.pdf`, then uncomment the
-  download link near the top of `cv.html`.
+**One-time setup (required for the Action to commit):**
+On GitHub → the repo → **Settings → Actions → General → Workflow permissions** →
+select **Read and write permissions** → Save. Without this the daily job can fetch but can't push.
 
-## Deploy to GitHub Pages (one time)
+You can also run it on demand: **Actions → "Update Substack posts" → Run workflow**.
 
-1. Create a new **public** repo on GitHub named exactly `YOURUSERNAME.github.io`.
-2. Push this folder to it (see commands below), or drag-and-drop the files on github.com.
-3. Wait ~1–2 minutes. Your site is live at `https://YOURUSERNAME.github.io`.
+## Editing
+
+- **Colors:** edit the tokens at the top of `assets/css/theme.css`.
+- **Text:** edit the `.html` files directly.
+- **Art:** drop images in `assets/art/` and follow the comment near the top of `art.html`.
+- **CV PDF:** replace `assets/files/cv.pdf` (the CV page links to it).
+
+## Deploy an update
 
 ```bash
 cd "C:/AI/academic-website"
-git init
 git add .
-git commit -m "Initial site"
-git branch -M main
-git remote add origin https://github.com/YOURUSERNAME/YOURUSERNAME.github.io.git
-git push -u origin main
-```
-
-Then in the repo on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `root`** (this is usually the default for a `*.github.io` repo).
-
-## Update later
-
-Edit the `.html` files and push again:
-
-```bash
-git add .
-git commit -m "Update content"
+git commit -m "Update site"
 git push
 ```
+
+Live within ~1–2 minutes. Hard-refresh if the browser caches old CSS.

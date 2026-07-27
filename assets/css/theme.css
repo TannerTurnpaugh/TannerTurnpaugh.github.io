@@ -1,0 +1,68 @@
+/* Site overrides for the Classical system:
+   1) accent retuned from gold to phthalo green
+   2) a dark mode, applied via <html data-theme="dark"> (set by theme-toggle.js)
+   Linked AFTER styles.css so these :root values win. */
+
+:root {
+  --color-bg: #ece2cd;       /* sandy ground */
+  --color-surface: #e2d6bd;  /* a touch deeper for mats/cards */
+
+  --color-accent:   #157a5f;
+  --color-accent-2: #157a5f;
+
+  --color-accent-100: #e7f3ed;
+  --color-accent-200: #c8e5d8;
+  --color-accent-300: #a0d0bb;
+  --color-accent-400: #6fb599;
+  --color-accent-500: #3f9576;
+  --color-accent-600: #1c7a5d;
+  --color-accent-700: #0f5c46;
+  --color-accent-800: #0b4433;
+  --color-accent-900: #083123;
+
+  --color-accent-2-100: #e7f3ed;
+  --color-accent-2-200: #c8e5d8;
+  --color-accent-2-300: #a0d0bb;
+  --color-accent-2-400: #6fb599;
+  --color-accent-2-500: #3f9576;
+  --color-accent-2-600: #1c7a5d;
+  --color-accent-2-700: #0f5c46;
+  --color-accent-2-800: #0b4433;
+  --color-accent-2-900: #083123;
+}
+
+html[data-theme="dark"] {
+  --color-bg: #101619;
+  --color-surface: #1a2226;
+  --color-text: #e9e7e2;
+  --color-divider: color-mix(in srgb, #ffffff 15%, transparent);
+
+  /* accent lifts for legibility on the dark ground */
+  --color-accent:   #5cba95;
+  --color-accent-2: #5cba95;
+  --color-accent-600: #7cc9aa;
+  --color-accent-700: #93d4b7;   /* kickers / small accent text on dark */
+  --color-accent-800: #b0e0c9;
+  --color-accent-900: #cdecdc;
+
+  /* neutral ramp reversed so tinted fills stay subtle on dark */
+  --color-neutral-100: #222a2e;
+  --color-neutral-200: #2b3439;
+  --color-neutral-300: #384249;
+  --color-neutral-400: #4b565c;
+  --color-neutral-500: #6b7479;
+  --color-neutral-600: #8b9398;
+  --color-neutral-700: #aab1b5;
+  --color-neutral-800: #cdd2d4;
+  --color-neutral-900: #e9ebec;
+
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #000 50%, transparent);
+  --shadow-md: 0 3px 12px color-mix(in srgb, #000 55%, transparent);
+  --shadow-lg: 0 12px 34px color-mix(in srgb, #000 60%, transparent);
+}
+
+/* the plate mat looks lifted in dark: soften its bright outline */
+html[data-theme="dark"] .plate { outline-color: color-mix(in srgb, #ffffff 10%, transparent); }
+
+/* smooth the switch */
+body, .nav, .card, .plate, .hr, .btn, .input, .tag { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }

@@ -1,114 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV · Tanner Turnpaugh</title>
-  <meta name="description" content="Curriculum vitae of Tanner Turnpaugh. Wabash College, economics research.">
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Tanner Turnpaugh</title>
+<meta name="description" content="Curriculum vitae of Tanner Turnpaugh. Wabash College, economics research.">
+<link rel="stylesheet" href="assets/css/ds.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<script defer src="assets/js/theme-toggle.js"></script>
+<style>
+  :root { --edge: clamp(22px, 6vw, 64px); }
+  body { margin: 0; text-wrap: pretty; }
+  .nav { position: sticky; top: 0; z-index: 20; padding-inline: var(--edge);
+         background: color-mix(in srgb, var(--color-bg) 90%, transparent); backdrop-filter: blur(8px); }
+  .nav a { text-decoration: none; }
+  .nav-brand { text-decoration: none; color: inherit; }
+  .wrap { max-width: 748px; margin: 0 auto; padding: 0 var(--edge); }
+  .disp { font-family: var(--font-heading); font-weight: 400; line-height: 1.02; letter-spacing: -0.012em; margin: 0;
+          text-box: trim-both cap alphabetic; }
+  .contact-line { font-size: 14px; color: color-mix(in srgb, var(--color-text) 62%, transparent); margin: 0;
+                  font-feature-settings: "tnum" 1; }
+  .contact-line a { color: inherit; text-decoration: none; }
+  .contact-line a:hover { color: var(--color-accent); }
+  .sec-label { font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.09em; text-transform: uppercase;
+               color: var(--color-accent-700); margin: 0 0 18px; }
+  .e-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .e-org { font-family: var(--font-heading); font-weight: 600; font-size: 19px; line-height: 1.25; color: var(--color-text); margin: 0; }
+  .e-date { font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: color-mix(in srgb, var(--color-text) 52%, transparent); font-feature-settings: "tnum" 1; margin: 0; white-space: nowrap; flex: none; }
+  .e-role { font-size: 15px; font-style: italic; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 3px 0 0; }
+  .e-list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .e-list li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.6;
+               color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+  .e-list li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 6px;
+                       border: 1px solid var(--color-accent); border-radius: 50%; }
+  .bio { font-size: 16px; line-height: 1.66; color: color-mix(in srgb, var(--color-text) 84%, transparent); margin: 0;
+         text-align: justify; hyphens: auto; }
+  .foot { font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent);
+          border-top: 1px solid var(--color-divider); padding-top: 20px; }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="site-name" href="index.html">Tanner Turnpaugh</a>
-      <nav>
-        <a href="index.html">About</a>
-        <a href="research.html">Research</a>
-        <a href="cv.html" class="active">CV</a>
-        <a href="art.html">Art</a>
-      </nav>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">Tanner Turnpaugh</a>
+  <a href="index.html">About</a>
+  <a href="research.html">Research</a>
+  <a href="cv.html" aria-current="page">CV</a>
+  <a href="art.html">Art</a>
+  <button type="button" class="btn btn-icon btn-secondary" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark / light" style="margin-left:2px;">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="display:none;"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</nav>
+
+<div class="wrap" style="padding-top:78px; padding-bottom:88px; display:flex; flex-direction:column; gap:40px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <h1 class="disp" style="font-size:clamp(46px,8vw,64px);">Curriculum Vitae</h1>
+      <p class="contact-line">tanner.turnpaugh@gmail.com &middot; <a href="https://www.linkedin.com/in/tanner-turnpaugh" target="_blank" rel="noopener">linkedin.com/in/tanner-turnpaugh</a> &middot; tannerturnpaugh.github.io</p>
     </div>
-  </header>
+    <a class="btn btn-primary" href="assets/files/cv.pdf" target="_blank" rel="noopener" style="flex:none;">Download PDF &darr;</a>
+  </div>
 
-  <main class="wrap">
-    <h1>Curriculum Vitae</h1>
-    <p class="screen-only"><a href="assets/files/cv.pdf">Download PDF &darr;</a></p>
+  <hr class="hr" style="margin:0;">
 
-    <!-- Contact block: hidden on the website (the header and footer already carry
-         this), shown only when the page is printed or saved as a PDF. -->
-    <div class="print-only print-contact">
-      <div class="print-name">Tanner Turnpaugh</div>
-      <div>tanner.turnpaugh@gmail.com · linkedin.com/in/tanner-turnpaugh · tannerturnpaugh.github.io</div>
+  <section>
+    <p class="sec-label">Research Interests</p>
+    <p class="bio">Urban and public economics; applied microeconometrics. The capitalization of public goods and institutions into property markets, and the distributional incidence of public safety, legal certainty, and privacy.</p>
+  </section>
+
+  <hr class="hr" style="margin:0;">
+
+  <section>
+    <p class="sec-label">Education</p>
+    <div class="e-head">
+      <p class="e-org">Wabash College</p>
+      <p class="e-date">Expected May 2027</p>
     </div>
+    <p class="e-role">B.A., Political Science, Philosophy &amp; Economics (PPE), Crawfordsville, IN</p>
+    <ul class="e-list"><li>Honors: 4&times; Dean's List</li></ul>
+  </section>
 
-    <h2>Research Interests</h2>
-    <p>Urban and public economics; applied microeconometrics. The capitalization of public goods and institutions into property markets, and the distributional incidence of public safety, legal certainty, and privacy.</p>
+  <hr class="hr" style="margin:0;">
 
-    <h2>Education</h2>
-    <div class="cv-entry">
-      <div class="head">
-        <span class="role">Wabash College</span>
-        <span class="when">Expected May 2027</span>
-      </div>
-      <div class="org">B.A., Political Science, Philosophy &amp; Economics (PPE), Crawfordsville, IN</div>
-      <ul>
-        <li>Honors: 4× Dean's List</li>
-      </ul>
+  <section>
+    <p class="sec-label">Research Experience</p>
+    <div class="e-head">
+      <p class="e-org">Research Intern, American Institute for Economic Research (AIER)</p>
+      <p class="e-date">Summer 2026 &ndash; Present</p>
     </div>
-
-    <h2>Research Experience</h2>
-    <div class="cv-entry">
-      <div class="head">
-        <span class="role">Research Intern, American Institute for Economic Research (AIER)</span>
-        <span class="when">Summer 2026 – Present</span>
-      </div>
-      <ul>
-        <li>Designing and executing an independent empirical paper, <em>Who Captures the Value of Safety?</em>, on the distributional incidence of crime reduction on housing wealth, using Philadelphia's 2013 focused-deterrence rollout as a natural experiment.</li>
-        <li>Built a tract-level panel (2008–2018) from 200,000+ property deed transfers, U.S. Census ACS microdata, and Zillow rent series, cleaning and merging large administrative datasets in R.</li>
-        <li>Applied difference-in-differences, matching, hedonic pricing, event-study, and synthetic-DiD models with randomization inference to estimate effects and stress-test identification.</li>
-        <li>Preparing the paper for submission to the Association of Private Enterprise Education (APEE) 2027 conference.</li>
-        <li>Developing two further capitalization studies: <em>The Price of Legal Certainty</em> (a boundary-discontinuity design around <em>McGirt v. Oklahoma</em>) and <em>Watched and Priced</em> (the capitalization of automated license-plate-reader surveillance into home values).</li>
-      </ul>
-    </div>
-
-    <h2>Professional Experience</h2>
-    <div class="cv-entry">
-      <div class="head">
-        <span class="role">Student Assistant, Stephenson Institute for Classical Liberalism</span>
-        <span class="when">Sep 2024 – Present</span>
-      </div>
-      <ul>
-        <li>Catalogued 2,500+ books to build the Institute's online library, expanding research accessibility.</li>
-        <li>Authored commentaries on influential thinkers and speakers to strengthen the Institute's academic and digital engagement.</li>
-      </ul>
-    </div>
-    <div class="cv-entry">
-      <div class="head">
-        <span class="role">Private Equity Sourcing Intern, Ridgeview Holdings Group</span>
-        <span class="when">Jan 2025 – Feb 2025</span>
-      </div>
-      <ul>
-        <li>Conducted market research to identify prospective investment opportunities across industries.</li>
-        <li>Supported due diligence by gathering and analyzing financial statements and operational data.</li>
-      </ul>
-    </div>
-
-    <h2>Fellowships, Seminars &amp; Leadership</h2>
-    <div class="cv-entry">
-      <ul>
-        <li><strong>AIER Classical Liberalism &amp; International Trade Seminar</strong> (Jan 2026): immersive study of free markets, voluntary exchange, and international trade.</li>
-        <li><strong>Stephenson Institute Prague Summer Seminar</strong> (Summer 2025): intensive program on the philosophical and economic foundations of classical liberalism.</li>
-        <li><strong>Phi Kappa Psi Finance Explore Program</strong> (Winter 2025): competitive finance-career program with site visits to AB CarVal, Cresset, and the Minnesota Twins' business operations.</li>
-        <li><strong>Professional Development Chair, Phi Kappa Psi</strong> (Nov 2024 – Present): built an 8-week professional-skills program with alumni, integrated into new-member education.</li>
-        <li><strong>Collegiate Baseball Player, Wabash College</strong> (Aug 2023 – Present): balanced varsity athletics with academics.</li>
-      </ul>
-    </div>
-
-    <h2>Skills</h2>
-    <ul class="pill-list">
-      <li><strong>Quantitative &amp; econometric:</strong> difference-in-differences, matching, event-study &amp; synthetic-control methods, hedonic pricing, panel data (applied in R)</li>
-      <li><strong>Programming &amp; data:</strong> R (intermediate); Python &amp; SQL (foundational); Git, LaTeX; Census/API and administrative data</li>
-      <li><strong>Research &amp; communication:</strong> academic &amp; professional writing, literature review, financial statement analysis; conversational Spanish &amp; French</li>
+    <ul class="e-list">
+      <li>Designing and executing an independent empirical paper, <em>Who Captures the Value of Safety?</em>, on the distributional incidence of crime reduction on housing wealth, using Philadelphia's 2013 focused-deterrence rollout as a natural experiment.</li>
+      <li>Built a tract-level panel (2008&ndash;2018) from 200,000+ property deed transfers, U.S. Census ACS microdata, and Zillow rent series, cleaning and merging large administrative datasets in R.</li>
+      <li>Applied difference-in-differences, matching, hedonic pricing, event-study, and synthetic-DiD models with randomization inference to estimate effects and stress-test identification.</li>
+      <li>Preparing the paper for submission to the Association of Private Enterprise Education (APEE) 2027 conference.</li>
+      <li>Developing two further capitalization studies: <em>The Price of Legal Certainty</em> and <em>Watched and Priced</em>.</li>
     </ul>
-  </main>
+  </section>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Tanner Turnpaugh</span>
-      <span>
-        <a href="mailto:tanner.turnpaugh@gmail.com">tanner.turnpaugh@gmail.com</a>
-      </span>
+  <hr class="hr" style="margin:0;">
+
+  <section>
+    <p class="sec-label">Professional Experience</p>
+    <div style="display:flex; flex-direction:column; gap:26px;">
+      <div>
+        <div class="e-head">
+          <p class="e-org">Student Assistant, Stephenson Institute for Classical Liberalism</p>
+          <p class="e-date">Sep 2024 &ndash; Present</p>
+        </div>
+        <ul class="e-list">
+          <li>Catalogued 2,500+ books to build the Institute's online library, expanding research accessibility.</li>
+          <li>Authored commentaries on influential thinkers and speakers to strengthen the Institute's academic and digital engagement.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="e-head">
+          <p class="e-org">Private Equity Sourcing Intern, Ridgeview Holdings Group</p>
+          <p class="e-date">Jan 2025 &ndash; Feb 2025</p>
+        </div>
+        <ul class="e-list">
+          <li>Conducted market research to identify prospective investment opportunities across industries.</li>
+          <li>Supported due diligence by gathering and analyzing financial statements and operational data.</li>
+        </ul>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <hr class="hr" style="margin:0;">
+
+  <section>
+    <p class="sec-label">Fellowships, Seminars &amp; Leadership</p>
+    <ul class="e-list">
+      <li><strong style="font-weight:600;">AIER Classical Liberalism &amp; International Trade Seminar</strong> (Jan 2026): immersive study of free markets, voluntary exchange, and international trade.</li>
+      <li><strong style="font-weight:600;">Stephenson Institute Prague Summer Seminar</strong> (Summer 2025): the philosophical and economic foundations of classical liberalism.</li>
+      <li><strong style="font-weight:600;">Phi Kappa Psi Finance Explore Program</strong> (Winter 2025): competitive finance-career program with site visits to AB CarVal, Cresset, and the Minnesota Twins.</li>
+      <li><strong style="font-weight:600;">Professional Development Chair, Phi Kappa Psi</strong> (Nov 2024 &ndash; Present): built an 8-week professional-skills program with alumni, integrated into new-member education.</li>
+      <li><strong style="font-weight:600;">Collegiate Baseball Player, Wabash College</strong> (Aug 2023 &ndash; Present): balanced varsity athletics with academics.</li>
+    </ul>
+  </section>
+
+  <hr class="hr" style="margin:0;">
+
+  <section>
+    <p class="sec-label">Skills</p>
+    <ul class="e-list">
+      <li><strong style="font-weight:600;">Quantitative &amp; econometric:</strong> difference-in-differences, matching, event-study &amp; synthetic-control methods, hedonic pricing, panel data (applied in R).</li>
+      <li><strong style="font-weight:600;">Programming &amp; data:</strong> R (intermediate); Python &amp; SQL (foundational); Git, LaTeX; Census/API and administrative data.</li>
+      <li><strong style="font-weight:600;">Research &amp; communication:</strong> academic &amp; professional writing, literature review, financial statement analysis; conversational Spanish &amp; French.</li>
+    </ul>
+  </section>
+
+  <p class="foot">&copy; 2026 Tanner Turnpaugh &middot; tanner.turnpaugh@gmail.com</p>
+</div>
+
 </body>
 </html>
