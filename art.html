@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art · Tanner Turnpaugh</title>
-<meta name="description" content="Artwork by Tanner Turnpaugh, art minor at Wabash College.">
+<meta name="description" content="Photography and visual art by Tanner Turnpaugh, art minor at Wabash College.">
 <link rel="stylesheet" href="assets/css/ds.css">
 <link rel="stylesheet" href="assets/css/theme.css">
 <script defer src="assets/js/theme-toggle.js"></script>
@@ -22,19 +22,20 @@
           color: var(--color-accent-700); font-feature-settings: "tnum" 1; margin: 0; }
   .bio { font-size: 17px; line-height: 1.68; color: color-mix(in srgb, var(--color-text) 84%, transparent); margin: 0;
          max-width: 60ch; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 5vw, 52px); }
-  .cap { font-family: var(--font-heading); font-size: 16px; font-style: italic; color: var(--color-text); margin: 14px 0 2px; }
+
+  /* Column-flow gallery: every photo keeps its own aspect ratio, nothing is cropped.
+     Two columns on desktop, one on narrow screens. */
+  .gallery { columns: 2; column-gap: clamp(28px, 5vw, 52px); }
+  .gallery figure { break-inside: avoid; margin: 0 0 clamp(30px, 5vw, 52px); display: block; }
+  .gallery a { display: block; line-height: 0; }
+  /* Photographs carry their own colour, so they opt out of the sepia plate treatment. */
+  .plate.photo { filter: none; display: block; }
+  .plate.photo img { width: 100%; height: auto; display: block; }
   .cap-meta { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
-              color: color-mix(in srgb, var(--color-text) 52%, transparent); margin: 0; }
-  /* Placeholder shown inside a plate until a real image is dropped in. */
-  .art-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-            font-family: var(--font-heading); font-style: italic; font-size: 14px;
-            color: color-mix(in srgb, var(--color-text) 45%, transparent);
-            background: color-mix(in srgb, var(--color-text) 5%, transparent); }
-  .plate img { width: 100%; height: 100%; object-fit: cover; }
+              color: color-mix(in srgb, var(--color-text) 52%, transparent); margin: 14px 0 0; }
   .foot { font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent);
           border-top: 1px solid var(--color-divider); padding-top: 20px; }
-  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .gallery { columns: 1; } }
 </style>
 </head>
 <body>
@@ -55,36 +56,51 @@
   <div style="display:flex; flex-direction:column; gap:20px; max-width:748px;">
     <p class="kick">Art minor &middot; Wabash College</p>
     <h1 class="disp" style="font-size:clamp(48px,8vw,68px);">Art</h1>
-    <p class="bio">Alongside economics, I make visual art. A selection from my art minor is below; each piece sits matted like a plate.</p>
+    <p class="bio">Alongside economics, I make visual art. A selection is below; each piece sits matted like a plate, and clicking one opens it full size.</p>
   </div>
 
   <!--
-    TO ADD A PIECE: drop an image in assets/art/ (e.g. assets/art/piece-1.jpg),
-    then replace a placeholder <div class="art-ph"> with:
-        <img src="assets/art/piece-1.jpg" alt="Short description">
-    and fill in the caption + medium below it. Square or portrait (4:5) crops best.
+    TO ADD A PIECE: drop a web-sized image in assets/art/ (long edge ~1600px),
+    then copy one <figure> block below and update src, href, alt, width, height,
+    and the caption line. Images keep their own aspect ratio - no cropping.
   -->
-  <div class="grid">
-    <figure style="margin:0;">
-      <div class="plate" style="aspect-ratio:4/5;"><div class="art-ph">Add image</div></div>
-      <p class="cap">Untitled</p>
-      <p class="cap-meta">Medium &middot; Year</p>
+  <div class="gallery">
+
+    <figure>
+      <a href="assets/art/needles.jpg">
+        <span class="plate photo"><img src="assets/art/needles.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Dew and a spider's web caught among blue spruce needles."></span>
+      </a>
+      <p class="cap-meta">Photography &middot; 2023</p>
     </figure>
-    <figure style="margin:0;">
-      <div class="plate" style="aspect-ratio:4/5;"><div class="art-ph">Add image</div></div>
-      <p class="cap">Untitled</p>
-      <p class="cap-meta">Medium &middot; Year</p>
+
+    <figure>
+      <a href="assets/art/cruz-paint.jpg">
+        <span class="plate photo"><img src="assets/art/cruz-paint.jpg" width="1600" height="1067" loading="lazy" decoding="async" alt="Close portrait of a face in white and black skull paint, lit from the side in purple."></span>
+      </a>
+      <p class="cap-meta">Photography &middot; 2025</p>
     </figure>
-    <figure style="margin:0;">
-      <div class="plate" style="aspect-ratio:4/5;"><div class="art-ph">Add image</div></div>
-      <p class="cap">Untitled</p>
-      <p class="cap-meta">Medium &middot; Year</p>
+
+    <figure>
+      <a href="assets/art/sparks.jpg">
+        <span class="plate photo"><img src="assets/art/sparks.jpg" width="1081" height="1080" loading="lazy" decoding="async" alt="Black-and-white close-up of an eye with a colour galaxy in place of the iris."></span>
+      </a>
+      <p class="cap-meta">Photography &middot; 2025</p>
     </figure>
-    <figure style="margin:0;">
-      <div class="plate" style="aspect-ratio:4/5;"><div class="art-ph">Add image</div></div>
-      <p class="cap">Untitled</p>
-      <p class="cap-meta">Medium &middot; Year</p>
+
+    <figure>
+      <a href="assets/art/still.jpg">
+        <span class="plate photo"><img src="assets/art/still.jpg" width="1600" height="1288" loading="lazy" decoding="async" alt="A figure stands under running water in a tiled shower, face covered by both hands."></span>
+      </a>
+      <p class="cap-meta">Photography &middot; 2025</p>
     </figure>
+
+    <figure>
+      <a href="assets/art/masc.jpg">
+        <span class="plate photo"><img src="assets/art/masc.jpg" width="1600" height="1064" loading="lazy" decoding="async" alt="Seen past a denim jacket in the foreground, a young man in a beanie holds a football at a tailgate."></span>
+      </a>
+      <p class="cap-meta">Photography &middot; 2025</p>
+    </figure>
+
   </div>
 
   <p class="foot">&copy; 2026 Tanner Turnpaugh &middot; tanner.turnpaugh@gmail.com</p>
