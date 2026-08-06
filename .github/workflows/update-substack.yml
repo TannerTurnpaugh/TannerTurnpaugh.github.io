@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Two scheduled runs overlapping would race on the same push. Let the newer win.
+concurrency:
+  group: update-substack
+  cancel-in-progress: true
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,8 +21,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
+      # The script tries the Substack JSON API, the RSS feed, and a CORS proxy
+      # for each, because Cloudflare 403s this runner's IP on some routes.
+      # If every route fails it logs why and exits 0, leaving substack.json as
+      # it was, so the site keeps showing the last known-good posts.
       - name: Fetch latest Substack posts
         run: node scripts/fetch-substack.mjs
 
@@ -26,5 +35,10 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add substack.json
-          git diff --quiet --cached || git commit -m "chore: update Substack posts"
-          git push
+          if git diff --quiet --cached; then
+            echo "No change to substack.json."
+          else
+            git commit -m "chore: update Substack posts"
+            git push
+            echo "Pushed updated substack.json."
+          fi
